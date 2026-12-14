@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 13px system-ui, sans-serif; width: 390px; margin: 0; padding: 12px; color: #222; }
+  h1 { font-size: 14px; margin: 0 0 4px; color: #f76902; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #888; margin: 14px 0 4px; }
+  .muted { color: #777; font-size: 12px; }
+  .err { color: #b00020; font-size: 12px; margin: 6px 0; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .box { background: #fff4ec; border: 1px solid #ffd2b3; border-radius: 6px; padding: 9px; margin-top: 8px; }
+  .box .row { margin-top: 7px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  td { padding: 4px 2px; border-top: 1px solid #eee; vertical-align: middle; }
+  td.name { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  input[type=text] { width: 105px; padding: 3px 5px; border: 1px solid #ccc; border-radius: 4px; font: inherit; }
+  select { font: inherit; padding: 2px; }
+  button { padding: 5px 10px; border: 0; border-radius: 4px; background: #f76902; color: #fff; cursor: pointer; font: inherit; }
+  button:disabled { opacity: .6; cursor: default; }
+  button.big { width: 100%; padding: 9px; margin: 10px 0 2px; font-size: 14px; font-weight: 600; }
+  button.small { padding: 3px 7px; background: #eee; color: #333; }
+  button.small:hover { background: #ddd; }
+  button.ghost { background: #fff; color: #f76902; border: 1px solid #f76902; }
+  button.link { background: none; color: #f76902; padding: 0; text-decoration: underline; }
+  a { color: #f76902; }
+  #list { max-height: 260px; overflow-y: auto; }
+</style>
+</head>
+<body>
+  <h1>myCourses Download Sorter</h1>
+  <button id="openAll" class="big">📂 Open my course files</button>
+  <div id="openHint" class="muted"></div>
+
+  <h2>Auto-download</h2>
+  <div class="row">
+    <label class="row"><input type="checkbox" id="autoSync"> Download new course files</label>
+    <span class="muted">every</span>
+    <select id="interval">
+      <option value="15">15 min</option>
+      <option value="30">30 min</option>
+      <option value="60">1 hour</option>
+      <option value="180">3 hours</option>
+    </select>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <button id="syncNow" class="ghost">Check now</button>
+    <span id="syncStatus" class="muted"></span>
+  </div>
+  <div id="baseline" class="box" hidden>
+    <div id="baselineText"></div>
+    <div class="row">
+      <button id="dlAll">Download all</button>
+      <button id="onlyNew" class="ghost">Only new from now on</button>
+    </div>
+  </div>
+
+  <h2>Week folders</h2>
+  <label class="row"><input type="checkbox" id="weekFolders"> Sort into <b>Course/Week N/</b> folders</label>
+  <div class="row" style="margin-top:6px">
+    <span>Week 1 starts</span>
+    <input type="date" id="semStart">
+    <button id="semClear" class="link">auto</button>
+  </div>
+  <div id="semHint" class="muted"></div>
+
+  <h2>Courses</h2>
+  <div class="muted">Files go to <b>Downloads/myCourses/&lt;course&gt;/</b>. Tick = auto-download. Type in a box to rename a folder.</div>
+  <div id="status" class="muted"></div>
+  <div id="error" class="err"></div>
+  <div id="list"></div>
+  <div class="row" style="margin-top:8px; justify-content: space-between">
+    <label class="row muted"><input type="checkbox" id="showPast"> Show past courses</label>
+    <button id="refresh" class="link">Refresh course list</button>
+  </div>
+  <div id="hint" class="muted"></div>
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
